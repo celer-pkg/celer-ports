@@ -12,6 +12,7 @@ dependencies = [
 ]
 options = [
     "-DFT_DISABLE_HARFBUZZ=ON",
+    "-DFT_BUILD_TESTS=OFF",
 ]
 
 # freetype2 and harfbuzz rely on each other by default.
