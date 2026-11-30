@@ -6,7 +6,7 @@
 [[build_configs]]
   build_system = "meson@1.12.1"
   system_name_except = "windows"
-  build_tools = ["python3:pygments"]
+  build_tools = ["python3:pygments@2.21.0"]
   dev_dependencies = [
     "pkgconf@2.4.3",
     "itstool@2.0.7",
