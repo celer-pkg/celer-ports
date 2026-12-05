@@ -9,13 +9,13 @@
   system_name = "linux"
   system_processor = "aarch64"
   build_system = "makefiles"
+  lib_dirs = ["${BUILD_DIR}/lib", "${BUILD_DIR}/stubdata"]
+  dev_dependencies = ["icu@75.1"]
   options = [
     "--host=${HOST}",
     "--with-cross-build=${BUILD_DIR}/../x86_64-linux-dev",
     "--disable-tools",
   ]
-  envs = ["LDFLAGS=-L${BUILD_DIR}/lib -L${BUILD_DIR}/stubdata -Wl,-rpath-link,${BUILD_DIR}/lib -Wl,-rpath-link,${BUILD_DIR}/stubdata"]
-  dev_dependencies = ["icu@75.1"]
 
 # ============= build for x86_64-linux ============= #
 [[build_configs]]
