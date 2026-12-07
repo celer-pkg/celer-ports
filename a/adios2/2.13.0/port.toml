@@ -1,0 +1,23 @@
+[package]
+  url = "https://github.com/ornladios/ADIOS2.git"
+  ref = "v2.13.0"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  dependencies = [
+    "c-blosc@1.21.7",
+    "bzip2@1.0.8",
+    "libffi@3.4.8",
+    "libpng@1.6.49",
+    "libsodium@1.0.22",
+    "pugixml@1.16",
+    "libzmq@4.3.5",
+  ]
+  options = [
+    "-DBUILD_TESTING=OFF",
+    "-DADIOS2_RUN_INSTALL_TEST=OFF",
+    "-DADIOS2_BUILD_EXAMPLES=OFF",
+    "-DFFS_FLOAT_FORMAT_TEST=0",
+    "-DFFS_FLOAT_FORMAT_TEST__TRYRUN_OUTPUT=Format_IEEE_754_littleendian",
+  ]
