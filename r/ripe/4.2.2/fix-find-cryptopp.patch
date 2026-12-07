@@ -1,0 +1,12 @@
+diff --git a/cmake/FindCryptoPP.cmake b/cmake/FindCryptoPP.cmake
+--- a/cmake/FindCryptoPP.cmake
++++ b/cmake/FindCryptoPP.cmake
+@@ -62,7 +62,7 @@
+ if (CryptoPP_USE_STATIC_LIBS)
+     message ("==> Static linking to Crypto++")
+     FIND_LIBRARY (CRYPTOPP_LIBRARY_RELEASE
+-      NAMES libcryptopp.a cryptlib-static cryptopp-static
++      NAMES libcryptopp.a cryptlib-static cryptopp-static cryptopp
+       HINTS ${CRYPTOPP_ROOT_DIR}
+       PATH_SUFFIXES lib
+       DOC "CryptoPP release library")
