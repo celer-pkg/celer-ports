@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index b0ee7a2..5a6d1d8 100644
+index b0ee7a2..b993c2e 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -238,4 +238,10 @@ endif()
+@@ -238,4 +238,25 @@ endif()
  # ------------------------------------------------------------------------------
  
  message("=> Module : cryptopp")
@@ -12,6 +12,21 @@ index b0ee7a2..5a6d1d8 100644
 +foreach(pem_file pem.h pem_common.h pem_common.cpp pem_read.cpp pem_write.cpp x509cert.h x509cert.cpp)
 +    configure_file("${CMAKE_CURRENT_SOURCE_DIR}/${pem_file}" "${cryptopp_SOURCE_DIR}/${pem_file}" COPYONLY)
 +endforeach()
++
++# MSVC 14.51 removed stdext::make_(un)checked_array_iterator. Backport the
++# upstream guards to the fetched Crypto++ sources when needed.
++if(MSVC AND MSVC_VERSION GREATER_EQUAL 1938)
++  file(READ "${cryptopp_SOURCE_DIR}/zdeflate.cpp" _zdeflate)
++  if(NOT _zdeflate MATCHES "_MSC_VER < 1938")
++    string(REPLACE "#if _MSC_VER >= 1600" "#if _MSC_VER >= 1600 && _MSC_VER < 1938" _zdeflate "${_zdeflate}")
++    file(WRITE "${cryptopp_SOURCE_DIR}/zdeflate.cpp" "${_zdeflate}")
++  endif()
++  file(READ "${cryptopp_SOURCE_DIR}/integer.cpp" _integer)
++  if(NOT _integer MATCHES "_MSC_VER < 1938")
++    string(REPLACE "#if (_MSC_VER >= 1500)" "#if (_MSC_VER >= 1500) && (_MSC_VER < 1938)" _integer "${_integer}")
++    file(WRITE "${cryptopp_SOURCE_DIR}/integer.cpp" "${_integer}")
++  endif()
++endif()
 +
 +add_subdirectory(cryptopp)
 \ No newline at end of file
