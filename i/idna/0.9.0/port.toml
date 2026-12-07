@@ -1,0 +1,9 @@
+[package]
+  url = "https://github.com/ada-url/idna.git"
+  ref = "v0.9.0"
+
+[[build_configs]]
+  toolchain_name = "gcc"
+  toolchain_version = "11.5"
+  build_system = "cmake"
+  options = ["-DBUILD_TESTING=OFF"]
