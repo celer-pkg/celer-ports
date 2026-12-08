@@ -1,0 +1,7 @@
+﻿[package]
+  url = "https://github.com/AcademySoftwareFoundation/Imath.git"
+  ref = "v3.1.5"
+
+[[build_configs]]
+  build_system = "cmake"
+  options = ["-DBUILD_TESTING=OFF"]
