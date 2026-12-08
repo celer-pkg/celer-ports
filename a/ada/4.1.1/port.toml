@@ -1,0 +1,12 @@
+[package]
+  url = "https://github.com/ada-url/ada.git"
+  ref = "v4.1.1"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  options = [
+    "-DADA_TESTING=OFF",
+    "-DADA_BENCHMARKS=OFF",
+    "-DADA_TOOLS=OFF",
+  ]
