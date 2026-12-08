@@ -1,0 +1,8 @@
+[package]
+  url = "https://github.com/abdes/cryptopp-cmake.git"
+  ref = "f857b775bcb4ff24e4993d85cce811587f8b0616"
+
+[[build_configs]]
+  build_system = "cmake"
+  patches = ["add-pem-pack.patch"]
+  options = ["-DCRYPTOPP_BUILD_TESTING=OFF"]
