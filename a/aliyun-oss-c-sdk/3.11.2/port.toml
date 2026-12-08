@@ -1,0 +1,11 @@
+[package]
+  url = "https://github.com/aliyun/aliyun-oss-c-sdk.git"
+  ref = "3.11.2"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  patches = [
+    "disable_test_sample.patch",
+    "fix-third-party-find.patch",
+  ]
