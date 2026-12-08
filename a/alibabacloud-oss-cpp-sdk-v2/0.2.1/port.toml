@@ -1,0 +1,13 @@
+[package]
+  url = "https://github.com/aliyun/alibabacloud-oss-cpp-sdk-v2.git"
+  ref = "0.2.1"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  dependencies_linux = ["openssl@1.1.1w"]
+  options = [
+    "-DBUILD_TESTS=OFF",
+    "-DBUILD_SAMPLES=OFF",
+    "-DBUILD_PERF_TESTS=OFF",
+  ]
