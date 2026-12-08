@@ -1,10 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 1234567..abcdefg 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -178,10 +178,6 @@ elseif (MSVC)
-     endif ()
-
+@@ -195,9 +195,5 @@ elseif (MSVC)
      add_compile_options(/Oy-)
 -    add_compile_options($<$<AND:$<COMPILE_LANGUAGE:C>,$<CONFIG:RELEASE>>:/MD>)
 -    add_compile_options($<$<AND:$<COMPILE_LANGUAGE:C>,$<CONFIG:DEBUG>>:/MDd>)
