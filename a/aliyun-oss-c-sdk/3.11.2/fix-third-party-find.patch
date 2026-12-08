@@ -1,0 +1,36 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b0d6bfc..d7e8442 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -36,22 +36,22 @@ set(CMAKE_CXX_OUTPUT_EXTENSION_REPLACE 1)
+ # find dependency librarys
+ if(CMAKE_HOST_WIN32)
+     set(EXTRA_INCLUDE_PATH ${CMAKE_SOURCE_DIR}/third_party/include)
+-    if (CMAKE_CL_64)
++    if (CMAKE_SIZEOF_VOID_P EQUAL 8)
+         set(EXTRA_LIB_PATH ${CMAKE_SOURCE_DIR}/third_party/lib/x64/)
+     else()
+         set(EXTRA_LIB_PATH ${CMAKE_SOURCE_DIR}/third_party/lib/Win32/)
+     endif()
+-    find_path(APR_INCLUDE_DIR NAMES apr.h PATH_SUFFIXES apr PATHS ${EXTRA_INCLUDE_PATH})
+-    find_library(APR_LIBRARY NAMES libapr-1 PATHS ${EXTRA_LIB_PATH})
++    find_path(APR_INCLUDE_DIR NAMES apr.h PATH_SUFFIXES apr PATHS ${EXTRA_INCLUDE_PATH} NO_CMAKE_FIND_ROOT_PATH)
++    find_library(APR_LIBRARY NAMES libapr-1 PATHS ${EXTRA_LIB_PATH} NO_CMAKE_FIND_ROOT_PATH)
+ 
+-    find_path(APR_UTIL_INCLUDE_DIR NAMES apu.h PATH_SUFFIXES aprutil PATHS ${EXTRA_INCLUDE_PATH})
+-    find_library(APR_UTIL_LIBRARY NAMES libaprutil-1 PATHS ${EXTRA_LIB_PATH})
++    find_path(APR_UTIL_INCLUDE_DIR NAMES apu.h PATH_SUFFIXES aprutil PATHS ${EXTRA_INCLUDE_PATH} NO_CMAKE_FIND_ROOT_PATH)
++    find_library(APR_UTIL_LIBRARY NAMES libaprutil-1 PATHS ${EXTRA_LIB_PATH} NO_CMAKE_FIND_ROOT_PATH)
+ 
+-    find_path(MINIXML_INCLUDE_DIR NAMES mxml.h PATH_SUFFIXES mxml PATHS ${EXTRA_INCLUDE_PATH})
+-    find_library(MINIXML_LIBRARY NAMES mxml1 PATHS ${EXTRA_LIB_PATH})
++    find_path(MINIXML_INCLUDE_DIR NAMES mxml.h PATH_SUFFIXES mxml PATHS ${EXTRA_INCLUDE_PATH} NO_CMAKE_FIND_ROOT_PATH)
++    find_library(MINIXML_LIBRARY NAMES mxml1 PATHS ${EXTRA_LIB_PATH} NO_CMAKE_FIND_ROOT_PATH)
+ 
+-    find_path(CURL_INCLUDE_DIR NAMES curl/curl.h PATHS ${EXTRA_INCLUDE_PATH})
+-    find_library(CURL_LIBRARY NAMES libcurl PATHS ${EXTRA_LIB_PATH})
++    find_path(CURL_INCLUDE_DIR NAMES curl/curl.h PATHS ${EXTRA_INCLUDE_PATH} NO_CMAKE_FIND_ROOT_PATH)
++    find_library(CURL_LIBRARY NAMES libcurl PATHS ${EXTRA_LIB_PATH} NO_CMAKE_FIND_ROOT_PATH)
+ 
+ else()
+ 	FIND_PROGRAM(APR_CONFIG_BIN NAMES apr-config apr-1-config PATHS /usr/bin /usr/local/bin /usr/local/apr/bin/)
