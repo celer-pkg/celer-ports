@@ -1,0 +1,8 @@
+[package]
+  url = "https://github.com/inie0722/air-ctl.git"
+  ref = "v1.1.2"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  options = ["-DTest=OFF"]
