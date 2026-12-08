@@ -1,6 +1,7 @@
 [package]
   url = "https://github.com/aeron-io/aeron.git"
   ref = "1.52.2"
+  depth = 1
 
 [[build_configs]]
   build_system = "cmake"
