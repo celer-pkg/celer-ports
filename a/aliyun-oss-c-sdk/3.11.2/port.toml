@@ -5,7 +5,14 @@
 
 [[build_configs]]
   build_system = "cmake"
+  dependencies = [
+    "apr@1.7.6", 
+    "apr-util@1.6.3",
+    "curl@8.11.1", 
+    "mxml@3.3.1",
+  ]
   patches = [
     "disable_test_sample.patch",
     "fix-third-party-find.patch",
+    "fix-cross-deps.patch",
   ]

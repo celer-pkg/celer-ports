@@ -1,0 +1,10 @@
+[package]
+  url = "https://github.com/michaelrsweet/mxml/releases/download/v3.3.1/mxml-3.3.1.tar.gz"
+  ref = "3.3.1"
+  checksum = "0c663ed1fe393b5619f80101798202eea43534abd7c8aff389022fd8c1dacc32"
+
+[[build_configs]]
+  system_name_except = "windows"
+  build_system = "makefiles"
+  build_in_source = true
+  options = ["--host=${HOST}"]
