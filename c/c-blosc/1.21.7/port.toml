@@ -1,0 +1,10 @@
+[package]
+  url = "https://github.com/Blosc/c-blosc.git"
+  ref = "v1.21.7"
+
+[[build_configs]]
+  build_system = "cmake"
+  options = [
+    "-DBUILD_TESTS=OFF",
+    "-DBUILD_BENCHMARKS=OFF",
+  ]
