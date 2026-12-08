@@ -1,0 +1,12 @@
+[package]
+  url = "https://github.com/alembic/alembic.git"
+  ref = "1.8.12"
+
+[[build_configs]]
+  build_system = "cmake"
+  dependencies = ["imath@3.1.5"]
+  options = [
+    "-DUSE_EXAMPLES=OFF",
+    "-DUSE_TESTS=OFF",
+    "-DDOCS_PATH=OFF",
+  ]
