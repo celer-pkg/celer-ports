@@ -7,6 +7,7 @@
 [[build_configs]]
   system_name = "linux"
   build_system = "makefiles"
+  patches = ["fix_binutils_inline_asm.patch"]
   envs = [
     "CFLAGS=-Wno-pointer-sign -Wno-incompatible-pointer-types -Wno-stringop-overread -Wno-stringop-truncation",
   ]
@@ -80,6 +81,7 @@
 [[build_configs]]
   system_name = "qnx"
   build_system = "makefiles"
+  patches = ["fix_binutils_inline_asm.patch"]
   envs = [
     "CFLAGS=-Wno-pointer-sign -Wno-incompatible-pointer-types -Wno-stringop-overread -Wno-stringop-truncation",
   ]
