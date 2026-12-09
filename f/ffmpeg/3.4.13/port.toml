@@ -7,9 +7,6 @@
 [[build_configs]]
   system_name = "linux"
   build_system = "makefiles"
-  patches = [
-    "fix_windows_build.patch",
-  ]
   envs = [
     "CFLAGS=-Wno-pointer-sign -Wno-incompatible-pointer-types -Wno-stringop-overread -Wno-stringop-truncation",
   ]
@@ -65,7 +62,7 @@
   system_name = "windows"
   toolchain_name = "clang"
   build_system = "makefiles"
-  patches = ["fix_windows_build.patch"]
+  patches = ["fix_msvc_build.patch"]
   envs = ["CFLAGS=-Wno-incompatible-pointer-types -Wno-stringop-overread -Wno-stringop-truncation"]
   dev_dependencies = [
     "pkgconf@2.4.3",
