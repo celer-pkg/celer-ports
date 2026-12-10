@@ -26,7 +26,7 @@ ref = "5.1.6"
 # ================ build for Windows (MSVC) ================ #
 [[build_configs]]
   system_name = "windows"
-  toolchain_names = ["msvc", "clang-cl"]
+  toolchain_name = "msvc"
   build_system = "makefiles"
   patches = ["fix_msvc_build.patch"]
   dev_dependencies = ["nasm@2.16.03"]

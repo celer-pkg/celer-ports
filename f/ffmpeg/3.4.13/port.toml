@@ -7,9 +7,7 @@
 [[build_configs]]
   system_name = "linux"
   build_system = "makefiles"
-  patches = [
-    "fix_windows_build.patch",
-  ]
+  patches = ["fix_binutils_inline_asm.patch"]
   envs = [
     "CFLAGS=-Wno-pointer-sign -Wno-incompatible-pointer-types -Wno-stringop-overread -Wno-stringop-truncation",
   ]
@@ -34,7 +32,7 @@
 # ================ build for Windows (MSVC) ================ #
 [[build_configs]]
   system_name = "windows"
-  toolchain_names = ["msvc", "clang-cl"]
+  toolchain_name = "msvc"
   build_system = "makefiles"
   patches = ["fix_msvc_build.patch"]
   dev_dependencies = [
@@ -63,9 +61,9 @@
 # ================ build for Windows (clang) ================ #
 [[build_configs]]
   system_name = "windows"
-  toolchain_names = ["clang"]
+  toolchain_name = "clang"
   build_system = "makefiles"
-  patches = ["fix_windows_build.patch"]
+  patches = ["fix_msvc_build.patch"]
   envs = ["CFLAGS=-Wno-incompatible-pointer-types -Wno-stringop-overread -Wno-stringop-truncation"]
   dev_dependencies = [
     "pkgconf@2.4.3",
@@ -83,6 +81,7 @@
 [[build_configs]]
   system_name = "qnx"
   build_system = "makefiles"
+  patches = ["fix_binutils_inline_asm.patch"]
   envs = [
     "CFLAGS=-Wno-pointer-sign -Wno-incompatible-pointer-types -Wno-stringop-overread -Wno-stringop-truncation",
   ]
