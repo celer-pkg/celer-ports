@@ -1,0 +1,13 @@
+[package]
+  url = "https://github.com/the-tcpdump-group/libpcap.git"
+  ref = "libpcap-1.11.1"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  system_name_except = "windows"
+  dev_dependencies = ["flex@2.6.4", "bison@3.8.2"]
+  options = [
+    "-DBDEBUG=OFF",
+    "-DYYDEBUG=OFF",
+  ]
