@@ -29,6 +29,7 @@
   build_system = "cmake"
   cmake_generator = "Ninja"
   system_name = "windows"
+  short_build_folder = true
   build_tools = ["python3"]
   options = [
     "-DPython_EXECUTABLE=${PYTHON_PATH}",
