@@ -48,7 +48,7 @@
     build_system = "cmake"
     cmake_generator = "Ninja"
     system_name = "windows"
-    shorten_build_folder = true
+    short_build_folder = true
     dev_dependencies = ["qt-host@6.11.1"]
     options = [
       "-DQT_HOST_PATH=${DEV_STAGING_DIR}",
