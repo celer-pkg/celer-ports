@@ -1,5 +1,4 @@
 [package]
-  url = "_"
   ref = "11.8.0"
 
 # =============== build for aarch64-linux ============ #
