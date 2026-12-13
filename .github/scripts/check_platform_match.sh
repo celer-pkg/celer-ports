@@ -120,20 +120,61 @@ version_gte() {
   [ "$left_minor" -ge "$right_minor" ]
 }
 
+# Rank of a C++ standard, ordered from oldest to newest. The order must match
+# buildsystems.CXXStandards in celer. An unknown value returns -1.
+cxx_standard_rank() {
+  case "$1" in
+    c++98) echo 0 ;;
+    c++11) echo 1 ;;
+    c++14) echo 2 ;;
+    c++17) echo 3 ;;
+    c++20) echo 4 ;;
+    c++23) echo 5 ;;
+    *) echo -1 ;;
+  esac
+}
+
+# Rank of a C standard, ordered from oldest to newest. The order must match
+# buildsystems.CStandards in celer. An unknown value returns -1.
+c_standard_rank() {
+  case "$1" in
+    c90) echo 0 ;;
+    c99) echo 1 ;;
+    c11) echo 2 ;;
+    c17) echo 3 ;;
+    c23) echo 4 ;;
+    *) echo -1 ;;
+  esac
+}
+
 # ============================== Read platform ============================== #
 
 PLATFORM_SYSTEM_NAME=$(read_toml_as_lower '.toolchain.system_name' "$PLATFORM_TOML")
 PLATFORM_PROCESSOR=$(read_toml_as_lower '.toolchain.system_processor' "$PLATFORM_TOML")
 PLATFORM_TOOLCHAIN_NAME=$(read_toml_as_lower '.toolchain.name' "$PLATFORM_TOML")
 PLATFORM_TOOLCHAIN_VERSION=$(read_toml_as_lower '.toolchain.version' "$PLATFORM_TOML")
+PLATFORM_C_STANDARD=$(read_toml_as_lower '.toolchain.c_standard' "$PLATFORM_TOML")
+PLATFORM_CXX_STANDARD=$(read_toml_as_lower '.toolchain.cxx_standard' "$PLATFORM_TOML")
 
 echo "-- Read PLATFORM_SYSTEM_NAME: ${PLATFORM_SYSTEM_NAME}"
 echo "-- Read PLATFORM_PROCESSOR: ${PLATFORM_PROCESSOR}"
 echo "-- Read PLATFORM_TOOLCHAIN_NAME: ${PLATFORM_TOOLCHAIN_NAME}"
 echo "-- Read PLATFORM_TOOLCHAIN_VERSION: ${PLATFORM_TOOLCHAIN_VERSION}"
+echo "-- Read PLATFORM_C_STANDARD: ${PLATFORM_C_STANDARD}"
+echo "-- Read PLATFORM_CXX_STANDARD: ${PLATFORM_CXX_STANDARD}"
 
 if [ -z "$PLATFORM_SYSTEM_NAME" ]; then
   echo "ERROR: Platform $PLATFORM_TOML has no toolchain.system_name" >&2
+  exit 2
+fi
+
+if [ -n "$PLATFORM_C_STANDARD" ] && [ "$(c_standard_rank "$PLATFORM_C_STANDARD")" -lt 0 ]; then
+  echo "ERROR: Invalid toolchain.c_standard '$PLATFORM_C_STANDARD' in $PLATFORM_TOML" >&2
+  exit 2
+fi
+
+if [ -n "$PLATFORM_CXX_STANDARD" ] && [ "$(cxx_standard_rank "$PLATFORM_CXX_STANDARD")" -lt 0 ]; then
+  echo "ERROR: Invalid toolchain.cxx_standard '$PLATFORM_CXX_STANDARD' in $PLATFORM_TOML" >&2
   exit 2
 fi
 
@@ -188,6 +229,26 @@ for ((i=0; i<BUILD_CONFIGS_COUNT; i++)); do
   TOOLCHAIN_VERSION=$(read_toml_as_lower ".build_configs[$i].toolchain_version" "$PORT_TOML")
   echo "-- TOOLCHAIN_VERSION in build_config($i): |${TOOLCHAIN_VERSION}|"
 
+  CXX_STANDARD=$(read_toml_as_lower ".build_configs[$i].cxx_standard" "$PORT_TOML")
+  echo "-- CXX_STANDARD in build_config($i): |${CXX_STANDARD}|"
+
+  # cxx_standard declares the minimum C++ standard the port requires. Its value
+  # must be one of the known standards when specified.
+  if [ -n "$CXX_STANDARD" ] && [ "$(cxx_standard_rank "$CXX_STANDARD")" -lt 0 ]; then
+    echo "ERROR: Invalid cxx_standard '$CXX_STANDARD' in $PORT_TOML (build_configs[$i])" >&2
+    exit 2
+  fi
+
+  C_STANDARD=$(read_toml_as_lower ".build_configs[$i].c_standard" "$PORT_TOML")
+  echo "-- C_STANDARD in build_config($i): |${C_STANDARD}|"
+
+  # c_standard declares the minimum C standard the port requires. Its value must
+  # be one of the known standards when specified.
+  if [ -n "$C_STANDARD" ] && [ "$(c_standard_rank "$C_STANDARD")" -lt 0 ]; then
+    echo "ERROR: Invalid c_standard '$C_STANDARD' in $PORT_TOML (build_configs[$i])" >&2
+    exit 2
+  fi
+
   # toolchain_version declares the minimum required toolchain version
   # (compared on major.minor), so it must be dotted numbers.
   if [ -n "$TOOLCHAIN_VERSION" ] && ! echo "$TOOLCHAIN_VERSION" | grep -qE '^[0-9]+(\.[0-9]+)*$'; then
@@ -236,10 +297,10 @@ for ((i=0; i<BUILD_CONFIGS_COUNT; i++)); do
   # still means "not a match-all". The patterns cover the *_except and
   # toolchain_* variants too ("system_name" also matches "system_names",
   # "system_names_except" and so on).
-  SELECTOR_LINE_COUNT=$(yq eval ".build_configs[$i]" "$PORT_TOML" 2>/dev/null | grep -iE 'system_name|system_processor|toolchain_name|toolchain_version' | wc -l)
+  SELECTOR_LINE_COUNT=$(yq eval ".build_configs[$i]" "$PORT_TOML" 2>/dev/null | grep -iE 'system_name|system_processor|toolchain_name|toolchain_version|c_standard|cxx_standard' | wc -l)
   echo "-- SELECTOR_LINE_COUNT: ${SELECTOR_LINE_COUNT}"
 
-  if [ "$SELECTOR_LINE_COUNT" = "0" ] && [ -z "$SYSTEM_NAMES" ] && [ -z "$SYSTEM_NAME" ] && [ -z "$SYSTEM_PROCESSOR" ] && [ -z "$SYSTEM_NAME_EXCEPT" ] && [ -z "$TOOLCHAIN_NAME" ] && [ -z "$TOOLCHAIN_VERSION" ]; then
+  if [ "$SELECTOR_LINE_COUNT" = "0" ] && [ -z "$SYSTEM_NAMES" ] && [ -z "$SYSTEM_NAME" ] && [ -z "$SYSTEM_PROCESSOR" ] && [ -z "$SYSTEM_NAME_EXCEPT" ] && [ -z "$TOOLCHAIN_NAME" ] && [ -z "$TOOLCHAIN_VERSION" ] && [ -z "$C_STANDARD" ] && [ -z "$CXX_STANDARD" ]; then
     echo "-- No selector specified => matches all platforms"
     MATCH_FOUND=true
     break
@@ -249,6 +310,8 @@ for ((i=0; i<BUILD_CONFIGS_COUNT; i++)); do
   SYSTEM_PROCESSOR_MATCH=true
   TOOLCHAIN_NAME_MATCH=true
   TOOLCHAIN_VERSION_MATCH=true
+  C_STANDARD_MATCH=true
+  CXX_STANDARD_MATCH=true
 
   # Check system_names list first (takes precedence over system_name).
   if [ -n "$SYSTEM_NAMES" ]; then
@@ -281,9 +344,25 @@ for ((i=0; i<BUILD_CONFIGS_COUNT; i++)); do
     fi
   fi
 
-  echo "-- SYSTEM_NAME_MATCH=${SYSTEM_NAME_MATCH}, SYSTEM_PROCESSOR_MATCH=${SYSTEM_PROCESSOR_MATCH}, TOOLCHAIN_NAME_MATCH=${TOOLCHAIN_NAME_MATCH}, TOOLCHAIN_VERSION_MATCH=${TOOLCHAIN_VERSION_MATCH}"
+  # Check cxx_standard: the port declares the minimum C++ standard it needs.
+  # An unset platform standard is treated as unknown, so it does not restrict.
+  if [ -n "$CXX_STANDARD" ] && [ -n "$PLATFORM_CXX_STANDARD" ]; then
+    if [ "$(cxx_standard_rank "$PLATFORM_CXX_STANDARD")" -lt "$(cxx_standard_rank "$CXX_STANDARD")" ]; then
+      CXX_STANDARD_MATCH=false
+    fi
+  fi
 
-  if [ "$SYSTEM_NAME_MATCH" = "true" ] && [ "$SYSTEM_PROCESSOR_MATCH" = "true" ] && [ "$TOOLCHAIN_NAME_MATCH" = "true" ] && [ "$TOOLCHAIN_VERSION_MATCH" = "true" ]; then
+  # Check c_standard: the port declares the minimum C standard it needs.
+  # An unset platform standard is treated as unknown, so it does not restrict.
+  if [ -n "$C_STANDARD" ] && [ -n "$PLATFORM_C_STANDARD" ]; then
+    if [ "$(c_standard_rank "$PLATFORM_C_STANDARD")" -lt "$(c_standard_rank "$C_STANDARD")" ]; then
+      C_STANDARD_MATCH=false
+    fi
+  fi
+
+  echo "-- SYSTEM_NAME_MATCH=${SYSTEM_NAME_MATCH}, SYSTEM_PROCESSOR_MATCH=${SYSTEM_PROCESSOR_MATCH}, TOOLCHAIN_NAME_MATCH=${TOOLCHAIN_NAME_MATCH}, TOOLCHAIN_VERSION_MATCH=${TOOLCHAIN_VERSION_MATCH}, C_STANDARD_MATCH=${C_STANDARD_MATCH}, CXX_STANDARD_MATCH=${CXX_STANDARD_MATCH}"
+
+  if [ "$SYSTEM_NAME_MATCH" = "true" ] && [ "$SYSTEM_PROCESSOR_MATCH" = "true" ] && [ "$TOOLCHAIN_NAME_MATCH" = "true" ] && [ "$TOOLCHAIN_VERSION_MATCH" = "true" ] && [ "$C_STANDARD_MATCH" = "true" ] && [ "$CXX_STANDARD_MATCH" = "true" ]; then
     MATCH_FOUND=true
 
     NAMES_DISPLAY="*"
@@ -292,7 +371,7 @@ for ((i=0; i<BUILD_CONFIGS_COUNT; i++)); do
     elif [ -n "$SYSTEM_NAME" ]; then
       NAMES_DISPLAY="$SYSTEM_NAME"
     fi
-    echo "-- Match found: system_name='${NAMES_DISPLAY}', system_processor='${SYSTEM_PROCESSOR:-*}' matches platform selectors from '$PLATFORM_TOML'"
+    echo "-- Match found: system_name='${NAMES_DISPLAY}', system_processor='${SYSTEM_PROCESSOR:-*}', c_standard='${C_STANDARD:-*}', cxx_standard='${CXX_STANDARD:-*}' matches platform selectors from '$PLATFORM_TOML'"
     break
   fi
 done

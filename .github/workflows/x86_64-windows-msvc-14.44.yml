@@ -76,7 +76,7 @@ jobs:
         shell: bash
         run: |
           curl -L -o celer-windows-amd64.exe.zip https://github.com/celer-pkg/celer/releases/latest/download/celer-windows-amd64.exe.zip
-          powershell -NoProfile -Command "Expand-Archive -Path celer-windows-amd64.exe.zip -DestinationPath . -Force"
+          powershell -NoProfile -Command "Expand-Archive -LiteralPath 'celer-windows-amd64.exe.zip' -DestinationPath '.' -Force"
           ./celer.exe init --url=https://github.com/celer-pkg/celer-conf.git --force
 
       - name: Check platform match
@@ -122,7 +122,7 @@ jobs:
             echo "celer.exe already prepared"
           else
             curl -L -o celer-windows-amd64.exe.zip https://github.com/celer-pkg/celer/releases/latest/download/celer-windows-amd64.exe.zip
-            powershell -NoProfile -Command "Expand-Archive -Path celer-windows-amd64.exe.zip -DestinationPath . -Force"
+            powershell -NoProfile -Command "Expand-Archive -LiteralPath 'celer-windows-amd64.exe.zip' -DestinationPath '.' -Force"
           fi
 
       - name: Setup workspace
