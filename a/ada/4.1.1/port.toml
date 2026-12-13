@@ -5,6 +5,7 @@
 
 [[build_configs]]
   build_system = "cmake"
+  cxx_standard = "c++20"
   options = [
     "-DADA_TESTING=OFF",
     "-DADA_BENCHMARKS=OFF",
