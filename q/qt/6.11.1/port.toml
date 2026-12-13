@@ -47,7 +47,7 @@
   [[build_configs]]
     build_system = "cmake"
     cmake_generator = "Ninja"
-    system_name = "widows"
+    system_name = "windows"
     shorten_build_folder = true
     dev_dependencies = ["qt-host@6.11.1"]
     options = [

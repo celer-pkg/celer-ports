@@ -1,0 +1,28 @@
+[package]
+  url = "https://archive.apache.org/dist/apr/apr-util-1.6.3.tar.gz"
+  ref = "1.6.3"
+  checksum = "2b74d8932703826862ca305b094eef2983c27b39d5c9414442e9976a9acf1983"
+
+[[build_configs]]
+  system_name_except = "windows"
+  build_system = "makefiles"
+  dependencies = ["apr@1.7.6", "libexpat@2.7.1"]
+  options = [
+    "--host=${HOST}",
+    "--with-apr=${STAGING_DIR}",
+    "--without-ldap",
+    "--without-openssl",
+    "--without-crypto",
+    "--with-expat=${STAGING_DIR}",
+    "--without-sqlite3",
+    "--without-sqlite2",
+    "--without-pgsql",
+    "--without-mysql",
+    "--without-oracle",
+    "--without-odbc",
+    "--without-gdbm",
+    "--without-ndbm",
+    "--without-berkeley-db",
+    "--without-nss",
+    "--without-iconv",
+  ]

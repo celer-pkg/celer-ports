@@ -1,0 +1,9 @@
+[package]
+  url = "https://github.com/zeux/pugixml.git"
+  ref = "v1.16"
+
+[[build_configs]]
+  build_system = "cmake"
+  options = [
+    "-DPUGIXML_BUILD_TESTS=OFF"
+  ]
