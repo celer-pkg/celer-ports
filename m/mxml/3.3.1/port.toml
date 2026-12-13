@@ -8,3 +8,8 @@
   build_system = "makefiles"
   build_in_source = true
   options = ["--host=${HOST}"]
+  
+[[build_configs]]
+  system_name = "windows"
+  build_system = "cmake"
+  patches = ["add-cmake.patch"]
