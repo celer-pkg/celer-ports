@@ -8,6 +8,7 @@
   patches = [
     "disable_test_sample.patch",
     "fix-cross-deps.patch",
+    "fix-third-party-find.patch",
   ]
   dependencies = [
     "apr@1.7.6",
