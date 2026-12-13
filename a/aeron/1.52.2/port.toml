@@ -1,0 +1,20 @@
+[package]
+  url = "https://github.com/aeron-io/aeron.git"
+  ref = "1.52.2"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  patches = [
+    "fix-library-linkage.patch",
+    "fix-static-crt-linkage.patch"
+  ]
+  options = [
+    "-DAERON_TESTS=OFF",
+    "-DAERON_UNIT_TESTS=OFF",
+    "-DAERON_SYSTEM_TESTS=OFF",
+    "-DAERON_SLOW_SYSTEM_TESTS=OFF",
+    "-DAERON_BUILD_SAMPLES=OFF",
+    "-DAERON_BUILD_DOCUMENTATION=OFF",
+    "-DBUILD_AERON_ARCHIVE_API=OFF",
+  ]
