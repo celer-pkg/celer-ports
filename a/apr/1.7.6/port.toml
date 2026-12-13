@@ -4,6 +4,19 @@
   checksum = "6a10e7f7430510600af25fabf466e1df61aaae910bf1dc5d10c44a4433ccc81d"
 
 [[build_configs]]
+  system_name = "linux"
+  build_system = "makefiles"
+  options = [
+    "--host=${HOST}",
+    "ac_cv_file__dev_zero=yes",
+    "apr_cv_process_shared_works=yes",
+    "apr_cv_mutex_robust_shared=yes",
+    "apr_cv_tcp_nodelay_with_cork=yes",
+  ]
+
+# The cmake buildsystem in source can only work for windows.
+[[build_configs]]
+  system_name = "windows"
   build_system = "cmake"
   options = [
     "-DAPR_BUILD_TESTAPR=OFF",
