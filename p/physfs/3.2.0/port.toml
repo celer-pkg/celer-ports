@@ -1,0 +1,11 @@
+[package]
+  url = "https://github.com/icculus/physfs.git"
+  ref = "release-3.2.0"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  options = [
+    "-DPHYSFS_BUILD_TEST=OFF",
+    "-DPHYSFS_BUILD_DOCS=OFF",
+  ]

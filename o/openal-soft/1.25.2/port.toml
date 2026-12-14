@@ -1,0 +1,12 @@
+[package]
+  url = "https://github.com/kcat/openal-soft.git"
+  ref = "1.25.2"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  patches = ["fix-msvc-dereference.patch"]
+  options = [
+    "-DALSOFT_EXAMPLES=OFF",
+    "-DALSOFT_TESTS=OFF",
+  ]

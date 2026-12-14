@@ -1,0 +1,7 @@
+[package]
+  url = "https://github.com/xiph/vorbis.git"
+  ref = "v1.3.7"
+
+[[build_configs]]
+  build_system = "cmake"
+  dependencies = ["ogg@1.3.6"]
