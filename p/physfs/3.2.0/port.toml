@@ -5,6 +5,7 @@
 
 [[build_configs]]
   build_system = "cmake"
+  patches = ["fix-exported-absolute-path.patch"]
   options = [
     "-DPHYSFS_BUILD_TEST=OFF",
     "-DPHYSFS_BUILD_DOCS=OFF",

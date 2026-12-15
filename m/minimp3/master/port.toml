@@ -6,6 +6,6 @@
 [[build_configs]]
   build_system = "custom"
   install = [
-    "cmake -E copy ${SRC_DIR}/minimp3.h ${PACKAGR_DIR}/include",
-    "cmake -E copy ${SRC_DIR}/minimp3_ex.h ${PACKAGR_DIR}/include",
+    "cmake -E copy ${SRC_DIR}/minimp3.h ${PACKAGE_DIR}/include/minimp3.h",
+    "cmake -E copy ${SRC_DIR}/minimp3_ex.h ${PACKAGE_DIR}/include/minimp3_ex.h",
   ]

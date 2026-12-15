@@ -5,8 +5,7 @@
 
 [[build_configs]]
   build_system = "cmake"
+  cxx_standard = "c++20"
   patches = ["fix-msvc-dereference.patch"]
-  options = [
-    "-DALSOFT_EXAMPLES=OFF",
-    "-DALSOFT_TESTS=OFF",
-  ]
+  options = ["-DALSOFT_EXAMPLES=OFF", "-DALSOFT_TESTS=OFF"]
+  
