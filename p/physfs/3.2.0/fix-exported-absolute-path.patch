@@ -1,0 +1,18 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b3291cc..b60d4a8 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -59,10 +59,9 @@ if(WINRT)
+ endif()
+ 
+ if(UNIX AND NOT WIN32 AND NOT APPLE)  # (MingW and such might be UNIX _and_ WINDOWS!)
+-    find_library(PTHREAD_LIBRARY pthread)
+-    if(PTHREAD_LIBRARY)
+-        set(OPTIONAL_LIBRARY_LIBS ${OPTIONAL_LIBRARY_LIBS} ${PTHREAD_LIBRARY})
+-    endif()
++    # Link pthread by name rather than an absolute archive found in the sysroot,
++    # so the exported static target stays relocatable.
++    set(OPTIONAL_LIBRARY_LIBS ${OPTIONAL_LIBRARY_LIBS} pthread)
+ endif()
+ 
+ if(PHYSFS_CPP_SRCS)
