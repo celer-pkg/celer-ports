@@ -1,0 +1,14 @@
+[package]
+  url = "https://github.com/alpaka-group/alpaka.git"
+  ref = "3.0.0"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  options = [
+    "-Dalpaka_TESTS=OFF",
+    "-Dalpaka_DOCS=OFF",
+    "-Dalpaka_BENCHMARKS=OFF",
+    "-Dalpaka_EXAMPLES=OFF",
+    "-Dalpaka_HEADERCHECKS=OFF",
+  ]
