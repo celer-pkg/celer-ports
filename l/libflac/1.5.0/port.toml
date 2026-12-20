@@ -1,0 +1,15 @@
+[package]
+  url = "https://github.com/xiph/flac.git"
+  ref = "1.5.0"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  dependencies = ["ogg@1.3.6"]
+  options = [
+    "-DBUILD_PROGRAMS=oFF",
+    "-DBUILD_EXAMPLES=oFF",
+    "-DBUILD_TESTING=oFF",
+    "-DBUILD_DOCS=oFF",
+    "-DINSTALL_MANPAGES=OFF",
+  ]
