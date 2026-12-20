@@ -1,0 +1,51 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 466500e..c3c436c 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1046,7 +1046,7 @@ if(NOT WANT_MONOLITH)
+         "${PLATFORM_LIBS}"
+         )
+     target_include_directories(allegro INTERFACE
+-        $<BUILD_INTERFACE:include;${PROJECT_BINARY_DIR}/include>
++        "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include;${PROJECT_BINARY_DIR}/include>"
+         )
+ endif(NOT WANT_MONOLITH)
+ 
+@@ -1084,7 +1084,7 @@ if(WANT_MONOLITH)
+         "${PLATFORM_LIBS};${MONOLITH_LIBRARIES}"
+         )
+     target_include_directories(allegro_monolith INTERFACE
+-        $<BUILD_INTERFACE:include;${PROJECT_BINARY_DIR}/include>
++        "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include;${PROJECT_BINARY_DIR}/include>"
+         )
+ 
+     set(ALLEGRO_MONOLITH_LINK_WITH allegro_monolith)
+diff --git a/cmake/Common.cmake b/cmake/Common.cmake
+index 13faf46..1bc6bef 100644
+--- a/cmake/Common.cmake
++++ b/cmake/Common.cmake
+@@ -166,10 +166,20 @@ function(add_our_library target framework_name sources extra_flags link_with)
+             )
+     endif(MACOSX)
+ 
+-    # Specify a list of libraries to be linked into the specified target.
+-    # Library dependencies are transitive by default.  Any target which links
+-    # with this target will therefore pull in these dependencies automatically.
+-    target_link_libraries(${target} ${link_with})
++    # Keep absolute build-tree library paths out of the installed export.
++    set(_allegro_link_libs)
++    foreach(_allegro_lib IN LISTS link_with)
++        if(IS_ABSOLUTE "${_allegro_lib}")
++            get_filename_component(_allegro_lib_name "${_allegro_lib}" NAME)
++            string(REGEX REPLACE "^lib|\\.(dll\\.a|so|a|dylib|lib|dll)(\\.[^.]*)*$" "" _allegro_lib_name "${_allegro_lib_name}")
++            list(APPEND _allegro_link_libs "$<BUILD_INTERFACE:${_allegro_lib}>" "$<INSTALL_INTERFACE:${_allegro_lib_name}>")
++        else()
++            list(APPEND _allegro_link_libs "${_allegro_lib}")
++        endif()
++    endforeach()
++    if(_allegro_link_libs)
++        target_link_libraries(${target} PUBLIC ${_allegro_link_libs})
++    endif()
+ 
+     # Set list of dependencies that the user would need to explicitly link with
+     # if static linking.
