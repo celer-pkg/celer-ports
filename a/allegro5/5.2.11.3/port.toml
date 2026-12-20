@@ -1,0 +1,62 @@
+[package]
+  url = "https://github.com/liballeg/allegro5.git"
+  ref = "5.2.11.3"
+  depth = 1
+
+# =============== build for linux ============ #
+
+[[build_configs]]
+  build_system = "cmake"
+  system_name = "linux"
+  patches = ["fix-relocatable-cmake-export.patch"]
+  dependencies = [
+    "bzip2@1.0.8",
+    "flac@1.5.0",
+    "libjpeg-turbo@3.1.0",
+    "ogg@1.3.6",
+    "libpng@1.6.49",
+    "theora@1.2.0",
+    "vorbis@1.3.7",
+    "minimp3@master",
+    "openal-soft@1.24.3",
+    "opus@1.5.2",
+    "opusfile@0.12",
+    "physfs@3.2.0",
+    "zlib@1.3.1",
+    "libx11@1.8.11",
+    "libxcursor@1.2.3",
+    "mesa@23.3.6",
+  ]
+
+# =============== build for windows ============ #
+
+[[build_configs]]
+  build_system = "cmake"
+  system_name = "windows"
+  patches = ["fix-relocatable-cmake-export.patch"]
+  dependencies = [
+    "bzip2@1.0.8",
+    "flac@1.5.0",
+    "libjpeg-turbo@3.1.0",
+    "ogg@1.3.6",
+    "libpng@1.6.49",
+    "theora@1.2.0",
+    "vorbis@1.3.7",
+    "minimp3@master",
+    "openal-soft@1.24.3",
+    "opus@1.5.2",
+    "opusfile@0.12",
+    "physfs@3.2.0",
+    "zlib@1.3.1",
+  ]
+  options = [
+    "-DWANT_D3D=OFF",
+    "-DDINPUT_INCLUDE_DIR=${WINDOWS_SDK_INCLUDE_DIR}",
+    "-DDINPUT_LIBRARY=${WINDOWS_SDK_LIB_DIR}/dinput8.lib",
+    "-DD3D9_INCLUDE_DIR=${WINDOWS_SDK_SHARED_INCLUDE_DIR}",
+    "-DD3D9_LIBRARY=${WINDOWS_SDK_LIB_DIR}/d3d9.lib",
+    "-DDSOUND_INCLUDE_DIR=${WINDOWS_SDK_INCLUDE_DIR}",
+    "-DDSOUND_LIBRARY=${WINDOWS_SDK_LIB_DIR}/dsound.lib",
+    "-DXINPUT_INCLUDE_DIR=${WINDOWS_SDK_INCLUDE_DIR}",
+    "-DXINPUT_LIBRARY=${WINDOWS_SDK_LIB_DIR}/xinput.lib",
+  ]

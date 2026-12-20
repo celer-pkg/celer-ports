@@ -1,0 +1,12 @@
+[package]
+  url = "https://github.com/libjpeg-turbo/libjpeg-turbo.git"
+  ref = "3.2.1"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  options = [
+    "-DWITH_TESTS=OFF",
+    "-DWITH_TOOLS=OFF",
+    "-DWITH_JNA=OFF",
+  ]

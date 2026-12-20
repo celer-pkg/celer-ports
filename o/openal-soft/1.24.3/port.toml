@@ -1,0 +1,12 @@
+[package]
+  url = "https://github.com/kcat/openal-soft.git"
+  ref = "1.24.3"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  cxx_standard = "c++17"
+  options = [
+    "-DALSOFT_EXAMPLES=OFF",
+    "-DALSOFT_TESTS=OFF",
+  ]

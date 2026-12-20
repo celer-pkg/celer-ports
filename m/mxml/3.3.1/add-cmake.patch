@@ -1,0 +1,38 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+new file mode 100644
+--- /dev/null
++++ b/CMakeLists.txt
+@@ -0,0 +1,33 @@
++cmake_minimum_required(VERSION 3.10)
++project(mxml C)
++
++# Use the Visual C++ config when building with MSVC.
++if(MSVC)
++  configure_file(
++    "${CMAKE_CURRENT_SOURCE_DIR}/vcnet/config.h"
++    "${CMAKE_CURRENT_SOURCE_DIR}/config.h"
++    COPYONLY)
++endif()
++
++add_library(mxml1 STATIC
++  mxml-attr.c
++  mxml-entity.c
++  mxml-file.c
++  mxml-get.c
++  mxml-index.c
++  mxml-node.c
++  mxml-private.c
++  mxml-search.c
++  mxml-set.c
++  mxml-string.c)
++
++target_include_directories(mxml1 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
++
++if(MSVC)
++  target_compile_definitions(mxml1 PRIVATE _CRT_SECURE_NO_WARNINGS)
++endif()
++
++set_target_properties(mxml1 PROPERTIES OUTPUT_NAME mxml1)
++
++install(TARGETS mxml1 ARCHIVE DESTINATION lib)
++install(FILES mxml.h DESTINATION include)
