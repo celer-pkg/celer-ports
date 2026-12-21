@@ -1,0 +1,10 @@
+﻿[package]
+  url = "https://github.com/a4z/astr.git"
+  ref = "v0.3.1"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  options = [
+    "-DBUILD_TESTING=OFF",
+  ]
