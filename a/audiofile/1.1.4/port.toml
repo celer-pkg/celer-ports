@@ -1,0 +1,11 @@
+﻿[package]
+  url = "https://github.com/adamstark/AudioFile.git"
+  ref = "1.1.4"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  options = [
+    "-DBUILD_EXAMPLES=OFF",
+    "-DBUILD_TESTS=OFF",
+  ]
