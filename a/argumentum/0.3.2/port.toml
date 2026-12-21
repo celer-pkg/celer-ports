@@ -1,0 +1,15 @@
+﻿[package]
+  url = "https://github.com/mmahnic/argumentum.git"
+  ref = "v0.3.2"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  build_shared = false
+  build_static = true
+  options = [
+    "-DARGUMENTUM_BUILD_EXAMPLES=OFF",
+    "-DARGUMENTUM_BUILD_TESTS=OFF",
+    "-DARGUMENTUM_BUILD_STATIC_LIBS=ON",
+    "-DARGUMENTUM_INSTALL_HEADERONLY=OFF",
+  ]
