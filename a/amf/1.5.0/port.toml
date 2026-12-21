@@ -1,0 +1,11 @@
+﻿[package]
+  url = "https://github.com/GPUOpen-LibrariesAndSDKs/AMF/releases/download/v1.5.0/AMF-headers-v1.5.0.tar.gz"
+  ref = "1.5.0"
+  checksum = "d569647fa26f289affe81a206259fa92f819d06db1e80cc334559953e82a3f01"
+
+[[build_configs]]
+  build_system = "custom"
+  install = [
+    "cmake -E make_directory ${PACKAGE_DIR}/include",
+    "cmake -E copy_directory ${SRC_DIR}/AMF ${PACKAGE_DIR}/include/AMF",
+  ]
