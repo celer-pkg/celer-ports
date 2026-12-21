@@ -1,0 +1,10 @@
+﻿[package]
+  url = "https://github.com/max0x7ba/atomic_queue.git"
+  ref = "v1.7.2"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  options = [
+    "-DATOMIC_QUEUE_ENABLE_INSTALL=ON",
+  ]

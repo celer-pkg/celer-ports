@@ -1,0 +1,12 @@
+﻿[package]
+  url = "https://github.com/vietjtnguyen/argagg.git"
+  ref = "0.4.7"
+  depth = 1
+
+[[build_configs]]
+  build_system = "cmake"
+  options = [
+    "-DARGAGG_BUILD_EXAMPLES=OFF",
+    "-DARGAGG_BUILD_TESTS=OFF",
+    "-DARGAGG_BUILD_DOCS=OFF",
+  ]
