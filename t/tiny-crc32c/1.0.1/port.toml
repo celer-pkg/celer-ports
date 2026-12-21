@@ -1,0 +1,11 @@
+﻿[package]
+  url = "https://github.com/AndyTechnologies/tiny-crc32c.git"
+  ref = "v1.0.1"
+  depth = 1
+
+[[build_configs]]
+  build_system = "custom"
+  install = [
+    "cmake -E make_directory ${PACKAGE_DIR}/include",
+    "cmake -E copy ${SRC_DIR}/include/tiny_crc32.hpp ${PACKAGE_DIR}/include/tiny_crc32.hpp",
+  ]
