@@ -1,0 +1,11 @@
+﻿[package]
+  url = "https://github.com/GPUOpen-LibrariesAndSDKs/display-library.git"
+  ref = "17.1"
+  depth = 1
+
+[[build_configs]]
+  build_system = "custom"
+  install = [
+    "cmake -E make_directory ${PACKAGE_DIR}/include",
+    "cmake -E copy_directory ${SRC_DIR}/include ${PACKAGE_DIR}/include",
+  ]

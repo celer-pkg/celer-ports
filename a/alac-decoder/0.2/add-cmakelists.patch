@@ -1,0 +1,71 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/CMakeLists.txt
+@@ -0,0 +1,48 @@
++cmake_minimum_required (VERSION 3.9)
++project (alac_decoder)
++
++set(HEADERS
++  decomp.h
++  demux.h
++  stream.h
++  wavwriter.h
++)
++
++set (SRCS
++  decomp.c
++  alac.c
++  demux.c
++  stream.c
++  wavwriter.c
++)
++
++if(MSVC)
++  add_compile_options(/W4 -D_CRT_SECURE_NO_WARNINGS -DTARGET_OS_WIN32)
++else()
++  add_compile_options(-Wno-error=implicit-function-declaration)
++endif()
++
++include_directories(.)
++
++add_library(libalac_decoder ${SRCS})
++
++add_executable(alac_decoder main.c)
++target_link_libraries(alac_decoder libalac_decoder)
++
++install(
++  TARGETS libalac_decoder
++  RUNTIME DESTINATION bin
++  LIBRARY DESTINATION lib
++  ARCHIVE DESTINATION lib
++)
++
++if(NOT DISABLE_INSTALL_TOOLS)
++  install (
++    TARGETS alac_decoder
++    RUNTIME DESTINATION tools/alac-decoder
++  )
++endif()
++
++if(NOT DISABLE_INSTALL_HEADERS)
++  install(FILES ${HEADERS} DESTINATION include/alac_decoder)
++endif()
+diff --git a/decomp.c b/decomp.c
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/decomp.c
+@@ -0,0 +1,11 @@
++#include "decomp.h"
++#include <stdint.h>
++
++int set_endian()
++{
++    uint32_t integer = 0x000000aa;
++    unsigned char *p = (unsigned char*)&integer;
++
++    if (p[0] == 0xaa) return  0;
++    else return  1;
++}
