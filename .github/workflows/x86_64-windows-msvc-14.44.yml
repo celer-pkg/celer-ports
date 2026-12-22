@@ -99,6 +99,15 @@ jobs:
             echo "should_build=false" >> $GITHUB_OUTPUT
           fi
 
+      - name: Enable long paths
+        if: steps.check_match.outputs.should_build == 'true'
+        shell: pwsh
+        run: |
+          $fs = 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem'
+          New-ItemProperty -Path $fs -Name LongPathsEnabled -Value 1 -PropertyType DWord -Force | Out-Null
+          git config --global core.longpaths true
+          Write-Host "LongPathsEnabled = $((Get-ItemProperty -Path $fs -Name LongPathsEnabled).LongPathsEnabled)"
+
       - name: Free disk space
         if: steps.check_match.outputs.should_build == 'true'
         shell: bash
