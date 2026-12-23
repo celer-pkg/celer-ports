@@ -28,6 +28,7 @@
     "libpciaccess@0.18.1",
   ]
   options = [
+    "-DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON",
     "-DQT_HOST_PATH=${DEV_STAGING_DIR}",
     "-DQT_BUILD_SUBMODULES=qtbase;qtshadertools;qtdeclarative;qtwayland",
     "-DQT_BUILD_EXAMPLES=OFF",
@@ -48,9 +49,10 @@
     build_system = "cmake"
     cmake_generator = "Ninja"
     system_name = "windows"
-    shorten_build_folder = true
+    short_build_folder = true
     dev_dependencies = ["qt-host@6.11.1"]
     options = [
+      "-DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON",
       "-DQT_HOST_PATH=${DEV_STAGING_DIR}",
       "-DQT_BUILD_SUBMODULES=qtbase;qtshadertools;qtdeclarative",
       "-DQT_BUILD_EXAMPLES=OFF",
