@@ -92,15 +92,6 @@ jobs:
         with:
           arch: amd64
 
-      - name: Enable long paths
-        if: matrix.platform == 'x86_64-windows-msvc-enterprise-14'
-        shell: pwsh
-        run: |
-          $fs = 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem'
-          New-ItemProperty -Path $fs -Name LongPathsEnabled -Value 1 -PropertyType DWord -Force | Out-Null
-          git config --global core.longpaths true
-          Write-Host "LongPathsEnabled = $((Get-ItemProperty -Path $fs -Name LongPathsEnabled).LongPathsEnabled)"
-
       - name: Download artifact (Linux)
         if: matrix.platform != 'x86_64-windows-msvc-enterprise-14'
         shell: bash

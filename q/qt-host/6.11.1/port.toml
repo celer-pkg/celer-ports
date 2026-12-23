@@ -11,6 +11,7 @@
   dev_dependencies = ["wayland@1.24.0"]
   dependencies = ["zstd@1.5.7", "mesa@23.3.6"]
   options = [
+    "-DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON",
     "-DQT_BUILD_TESTS=OFF",
     "-DQT_BUILD_EXAMPLES=OFF",
     "-DQT_BUILD_TOOLS_BY_DEFAULT=ON",
@@ -33,6 +34,7 @@
   short_build_folder = true
   build_tools = ["python3"]
   options = [
+    "-DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON",
     "-DPython_EXECUTABLE=${PYTHON_PATH}",
     "-DQT_BUILD_TESTS=OFF",
     "-DQT_BUILD_EXAMPLES=OFF",
